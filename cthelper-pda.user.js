@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Christmas Town Helper
 // @namespace    hardy.ct.helper
-// @version      3.0.10
+// @version      3.0.11
 // @description  Christmas Town Helper. Highlights Items, Chests, NPCs. And Games Cheat
 // @author       Hardy [2131687]
 // @match        https://www.torn.com/christmas_town.php*
@@ -21,7 +21,7 @@
     placeholder.id = "hardy_ct_placeholder_check";
     placeholder.style.display = "none";
     document.body.appendChild(placeholder);
-    const version = "3.0.10";
+    const version = "3.0.11";
     const waitObj = {};
     const metadata = { "cache": { "spawn_rate": 0, "speed_rate": 0, "hangman": { "list": [], "chars": [], "len": false } }, "settings": { "games": { "wordFix": false } } };
     let saved;
@@ -1033,16 +1033,18 @@
                 const rows = Object.entries(savedItems)
                     .map(([id, count]) => {
                         const item = marketItems[id];
-                        const price = count * item.value;
+                        const name = escapeHTML(item.name);
+                        const value = Number(item.value) || 0;
+                        const price = count * value;
                         calc.totalValue += price;
                         calc.count += count;
 
                         return `
                         <tr>
-                            <td><img src="/images/items/${id}/medium.png" alt="${item.name}"></td>
-                            <td><label>${item.name}</label></td>
+                            <td><img src="/images/items/${id}/medium.png" alt="${name}"></td>
+                            <td><label>${name}</label></td>
                             <td><label>${count}</label></td>
-                            <td><label>$${formatNumber(item.value)}</label></td>
+                            <td><label>$${formatNumber(value)}</label></td>
                             <td><label>$${formatNumber(price)}</label></td>
                         </tr>`;
                     })
