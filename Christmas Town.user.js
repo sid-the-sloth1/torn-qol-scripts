@@ -1031,16 +1031,18 @@
                 const rows = Object.entries(savedItems)
                     .map(([id, count]) => {
                         const item = marketItems[id];
-                        const price = count * item.value;
+                        const name = escapeHTML(item.name);
+                        const value = Number(item.value) || 0;
+                        const price = count * value;
                         calc.totalValue += price;
                         calc.count += count;
 
                         return `
                         <tr>
-                            <td><img src="/images/items/${id}/medium.png" alt="${item.name}"></td>
-                            <td><label>${item.name}</label></td>
+                            <td><img src="/images/items/${id}/medium.png" alt="${name}"></td>
+                            <td><label>${name}</label></td>
                             <td><label>${count}</label></td>
-                            <td><label>$${formatNumber(item.value)}</label></td>
+                            <td><label>$${formatNumber(value)}</label></td>
                             <td><label>$${formatNumber(price)}</label></td>
                         </tr>`;
                     })
@@ -1062,6 +1064,10 @@
         })
     }
 
+    function escapeHTML(text) {
+        const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return String(text).replace(/[&<>"']/g, (char) => entities[char]);
+    }
     function formatNumber(num) {
         return num.toString().replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1,')
     }
